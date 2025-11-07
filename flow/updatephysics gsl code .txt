@@ -1,0 +1,64 @@
+function updatePhysics() {
+    if (animationCount < 0) return;
+
+    animationCount--;
+    const radiusSquared = config.distortionRadius * config.distortionRadius;
+
+    for (let i = 0; i < particles.length; i++) {
+        const particle = particles[i];
+        const currentX = positionArray[i * 2];
+        const currentY = positionArray[i * 2 + 1];
+        const deltaX = mouse.x - currentX;
+        const deltaY = mouse.y - currentY;
+        const distanceSquared = deltaX * deltaX + deltaY * deltaY;
+
+        if (distanceSquared < radiusSquared && distanceSquared > 0) {
+            const force = -radiusSquared / distanceSquared;
+            const angle = Math.atan2(deltaY, deltaX);
+            const distFromOrigin = Math.sqrt(
+                (currentX - particle.originalX) ** 2 +
+                    (currentY - particle.originalY) ** 2
+            );
+            const forceMultiplier = Math.max(
+                0.1, 1 - distFromOrigin / (config.maxDisplacement * 2)
+            );
+
+            particle.velocityX +=
+                force * Math.cos(angle) * config.forceStrength * forceMultiplier;
+            particle.velocityY +=
+                force * Math.sin(angle) * config.forceStrength * forceMultiplier;
+        }
+        particle.velocityX *= 0.82;
+        particle.velocityY *= 0.82;
+        const targetX =
+            currentX +
+            particle.velocityX +
+            (particle.originalX - currentX) * config.returnForce;
+        const targetY =
+            currentY +
+            particle.velocityY +
+            (particle.originalY - currentY) * config.returnForce;
+            
+        const offsetX = targetX - particle.originalX;
+        const offsetY = targetY - particle.originalY;
+        const distFromOrigin = Math.sqrt(offsetX * offsetX + offsetY *
+            offsetY);
+
+        if (distFromOrigin > config.maxDisplacement) {
+            const excess = distFromOrigin - config.maxDisplacement;
+            const scale = config.maxDisplacement / distFromOrigin;
+            const dampedScale = scale + (1 - scale) * Math.exp(-excess * 0.02);
+            positionArray[i * 2] = particle.originalX + offsetX.
+                dampedScale;
+            positionArray[i * 2 + 1] = particle.originalY + offsetY *
+                dampedScale;
+            particle.velocityX *= 0.7;
+            particle.velocityY *= 0.7;
+        } else {
+            positionArray[i * 2] = targetX;
+            positionArray[i * 2 + 1] = targetY;
+        }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, positionArray);
+}

@@ -1,0 +1,94 @@
+document.addEventListener("DOMContentLoaded", () => {
+    function animatePara(){
+        const herot = document.querySelectorAll(".anim-para");
+
+        herot.forEach((el) => {
+            // Initially hidden (override inline styles if needed)
+            el.style.visibility = "hidden";
+
+            // Revert any previous SplitText
+            if (el.split) el.split.revert();
+
+            // Split into lines using GSAP SplitText
+            el.split = new SplitText(el, {
+                type: "lines",
+                linesClass: "single-line"
+            });
+
+            // Wrap each line in a .single-line-wrap
+            el.split.lines.forEach((line) => {
+                const wrapper = document.createElement("div");
+                wrapper.classList.add("single-line-wrap");
+                line.parentNode.insertBefore(wrapper, line);
+                wrapper.appendChild(line);
+            });
+
+            // Animate each line on scroll
+            gsap.from(el.querySelectorAll(".single-line"), {
+                y: 100,
+                duration: 0.8,
+                ease: "circ.out",
+                stagger: 0.1,
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 80%",
+                    onEnter: () => {
+                        // ✅ Reveal only when animation starts
+                        el.style.visibility = "visible";
+                    },
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+
+        ScrollTrigger.refresh();
+    }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    function animateQuotes() {
+        const herot = document.querySelectorAll(".smoothtext");
+
+        herot.forEach((el) => {
+            // Hide initially
+            el.style.visibility = "hidden";
+
+            // If already split, revert to avoid duplication
+            if (el.split) el.split.revert();
+
+            // Split into lines using GSAP SplitText
+            el.split = new SplitText(el, {
+                type: "lines",
+                linesClass: "single-line"
+            });
+
+            // Wrap each .single-line into .single-line-wrap
+            el.split.lines.forEach((line) => {
+                const wrapper = document.createElement("div");
+                wrapper.classList.add("single-line-wrap");
+                line.parentNode.insertBefore(wrapper, line);
+                wrapper.appendChild(line);
+            });
+
+            // Animate the lines with GSAP
+            gsap.fromTo(
+                el.split.lines,
+                { y: 100 },
+                {
+                    y: 0,
+                    duration: 0.8,
+                    ease: "circ.out",
+                    stagger: 0.1,
+                    onStart: () => {
+                        // ✅ Show only when animation actually begins
+                        el.style.visibility = "visible";
+                    }
+                }
+            );
+        });
+    }
+
+    animateQuotes();
+});

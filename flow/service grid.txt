@@ -1,0 +1,115 @@
+ <div class="service-wrap">
+          <div class="service-grid">
+            <div class="service-visuals-wrap">xxxx</div>
+            <div class="service-text-wrap">
+              <span>01</span>
+              <h1 class="h-big lines">Motion Design</h1>
+              <p class="para ml lines">I design and create purposeful animations to effectively
+                convey messages in both video and websites. Specializing in motion graphics,
+                I focus on the flow and smoothness of movement, balancing visual impact with intuitive usability.</p>
+            </div>
+          </div>
+          <div class="service-grid">
+            <div class="service-visuals-wrap">
+              <img src="src/webdevelopment.png" alt="">
+            </div>
+            <div class="service-text-wrap">
+              <span>02</span>
+              <h1 class="h-big lines">Web Development</h1>
+              <p class="para ml lines">I provide usability-focused development across various areas,
+                including markup, styling, CMS development, motion design, and UI/UX optimization.
+                I also prioritize performance improvements and accessibility to deliver a smooth and intuitive web experience.</p>
+            </div>
+          </div>
+          <div class="service-grid">
+            <div class="service-visuals-wrap">xxxx</div>
+            <div class="service-text-wrap">
+              <span>03</span>
+              <h1 class="h-big lines">Visual Design</h1>
+              <p class="para ml lines">I create designs that visually embody a brand’s vision and concept,
+                especially in video content. By unifying elements such as layout, typography, color palettes, and icons,
+                I build visuals that are both engaging and memorable for users.</p>
+            </div>
+          </div>
+          <div class="service-grid">
+            <div class="service-visuals-wrap">xxxx</div>
+            <div class="service-text-wrap">
+              <span>04</span>
+              <h1 class="h-big lines">Art Direction</h1>
+              <p class="para ml lines">I lead the creative strategy for projects,<br>
+                ensuring the brand’s vision and values are reflected in the design. From concept to final output,
+                I manage each stage to deliver cohesive and impactful creative work.</p>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+.service-para {
+  grid-row-start: 2;
+  grid-column-start: 1;
+  grid-column-end: 7;
+}
+
+.para-2 {
+  margin-top: 1em;
+  margin-left: 1em;
+  font-size: 4.5em;
+}
+
+.service-wrap {
+  margin-top: 20rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  align-items: flex-start;
+}
+
+.service-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2em;
+}
+
+.service-visuals-wrap {
+  background-color: crimson;
+  height: 35em;
+  display: flex;
+  align-items: center;
+}
+
+.service-visuals-wrap img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-text-wrap > h1 {
+  margin-left: 0.5em;
+}
+
+.para {
+  font-size: 1.2em;
+  max-width: 40em;
+  line-height: 1.5;
+}
+
+.para.ml {
+  margin-top: 2em;
+  margin-left: 3em;
+}
+
+
+
+
+
